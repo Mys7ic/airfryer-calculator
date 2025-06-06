@@ -1,0 +1,314 @@
+:root {
+    /* Light Mode Farben */
+    --bg-color-light: #f0f2f5;
+    --text-color-light: #2c3e50;
+    --card-bg-light: #ffffff;
+    --input-bg-light: #ffffff;
+    --input-border-light: #ced4da;
+    --button-text-light: #ffffff;
+    --secondary-text-light: #555;
+    --accent-color-light: #007bff;
+    --accent-color-light-rgb: 0, 123, 255;
+    --slider-track-light: #ddd;
+    --result-label-color-light: var(--secondary-text-light);
+    --divider-color-light: var(--accent-color-light);
+    --time-part-font-size: 1.8em; 
+    --time-lines-gap: 0.3em; 
+    --result-item-vertical-padding: 5px;
+    --divider-virtual-padding: 7px; 
+    --stepper-btn-color-light: var(--accent-color-light);
+    --stepper-btn-bg-light: transparent;
+
+    /* Dark Mode Farben */
+    --bg-color-dark: #121212;
+    --text-color-dark: #e0e0e0;
+    --card-bg-dark: #1e1e1e;
+    --input-bg-dark: #2c2c2c;
+    --input-border-dark: #444;
+    --input-text-dark: #e0e0e0;
+    --button-text-dark: #e0e0e0;
+    --secondary-text-dark: #b0b0b0;
+    --accent-color-dark: #3498db;
+    --accent-color-dark-rgb: 52, 152, 219;
+    --slider-track-dark: #454545;
+    --result-label-color-dark: var(--secondary-text-dark);
+    --divider-color-dark: var(--accent-color-dark);
+    --stepper-btn-color-dark: var(--accent-color-dark);
+    --stepper-btn-bg-dark: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--bg-color-light);
+    color: var(--text-color-light);
+    transition: background-color 0.3s, color 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.calculator-container {
+    background-color: var(--card-bg-light);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 450px;
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    color: var(--accent-color-light);
+}
+
+/* Ergebnisbereich mit CSS Grid */
+.live-result-area {
+    background-color: rgba(var(--accent-color-light-rgb), 0.05);
+    border: 1px solid rgba(var(--accent-color-light-rgb), 0.2);
+    border-radius: 12px;
+    padding: 15px 10px;
+    margin-bottom: 30px; 
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; 
+    grid-column-gap: 10px; 
+    align-items: center; 
+    text-align: center;
+}
+
+.result-item {
+    display: flex; 
+    align-items: center;
+    padding: var(--result-item-vertical-padding) 5px; 
+}
+
+.result-item.result-item-temp {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center; 
+    grid-column: 1;
+    justify-self: center; 
+}
+
+.result-divider {
+    grid-column: 2;
+    width: 1px;
+    background-color: var(--divider-color-light);
+    height: calc((2 * var(--time-part-font-size)) + var(--time-lines-gap) + (2 * var(--divider-virtual-padding)));
+    align-self: center; 
+}
+
+.result-item.result-item-time {
+    grid-column: 3;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center; 
+}
+
+.result-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--text-color-light);
+    line-height: 1.1;
+}
+
+.result-value + .result-unit {
+    font-size: calc(2em * 0.7);
+    font-weight: normal;
+    margin-left: 5px;
+}
+
+.result-item-time .result-value-time-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc((2 * var(--time-part-font-size)) + var(--time-lines-gap));
+    /* Padding wurde wieder entfernt */
+}
+
+.time-part {
+    display: block;
+    font-size: var(--time-part-font-size);
+    font-weight: bold;
+    color: var(--text-color-light);
+    line-height: 1;
+    width: 100%;
+    text-align: center;
+}
+
+.time-part.time-minutes:not(:empty) {
+    margin-bottom: var(--time-lines-gap);
+}
+
+.time-part .time-unit {
+    font-size: 0.7em;
+    font-weight: normal;
+    margin-left: 5px;
+}
+
+.result-area-hint {
+    grid-column: 1 / -1; 
+    text-align: center;
+    font-size: 0.8em;
+    color: var(--result-label-color-light);
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+.accent-color {
+    color: var(--accent-color-light);
+    font-weight: bold;
+}
+.result-unit.accent-color,
+.time-part .time-unit.accent-color {
+    font-weight: normal;
+}
+
+/* Eingabegruppen */
+.input-group {
+    margin-bottom: 20px;
+}
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--secondary-text-light);
+}
+
+/* Radio Buttons */
+.radio-group-container div { 
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+.input-group input[type="radio"] {
+    margin-right: 6px;
+    width: 1.1em;
+    height: 1.1em;
+    accent-color: var(--accent-color-light);
+    position: relative; 
+    top: -1px;
+    margin-bottom: 8px;
+}
+.input-group input[type="radio"] + label { 
+    font-weight: normal;
+    color: var(--text-color-light);
+    line-height: 1.1em;
+}
+
+/* Slider mit Stepper Buttons */
+.slider-control-group {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.stepper-btn {
+    background: var(--stepper-btn-bg-light);
+    border: none;
+    color: var(--stepper-btn-color-light);
+    padding: 6px 10px;
+    border-radius: 20px; 
+    cursor: pointer;
+    font-size: 1.2em; /* Schriftgröße für < > Zeichen angepasst */
+    font-weight: bold;
+    line-height: 1;
+    min-width: 36px; 
+    text-align: center;
+    transition: background-color 0.2s, color 0.2s;
+    opacity: 0.7; /* Leicht transparent, um weniger dominant zu sein */
+}
+.stepper-btn:hover {
+    opacity: 1;
+    background-color: rgba(0,0,0,0.05); /* Leichter Hover-Effekt */
+}
+.stepper-btn.stepper-minus {
+    margin-right: 8px; 
+}
+.stepper-btn.stepper-plus {
+    margin-left: 8px; 
+}
+
+input[type="range"] {
+    flex-grow: 1; 
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%; 
+    height: 10px;
+    background: var(--slider-track-light);
+    border-radius: 5px;
+    outline: none;
+    opacity: 0.8;
+    transition: opacity .2s;
+    cursor: pointer;
+}
+input[type="range"]:hover {
+    opacity: 1;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    background: var(--accent-color-light);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid var(--card-bg-light);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--accent-color-light);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid var(--card-bg-light);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Sekunden Checkbox */
+.seconds-toggle-container {
+    margin-top: 15px; /* Mehr Abstand zum Slider-Block */
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+}
+.seconds-toggle-container input[type="checkbox"] {
+    margin-right: 8px;
+    accent-color: var(--accent-color-light);
+    width: 16px;
+    height: 16px;
+}
+.seconds-toggle-container label {
+    font-weight: normal;
+    color: var(--secondary-text-light);
+    margin-bottom: 0;
+}
+
+/* Dark Mode spezifische Stile */
+@media (prefers-color-scheme: dark) {
+    body { background-color: var(--bg-color-dark); color: var(--text-color-dark); }
+    .calculator-container { background-color: var(--card-bg-dark); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
+    h1 { color: var(--accent-color-dark); }
+    .live-result-area { background-color: rgba(var(--accent-color-dark-rgb), 0.1); border-color: rgba(var(--accent-color-dark-rgb), 0.3); }
+    .result-value, .time-part { color: var(--text-color-dark); }
+    .result-divider { background-color: var(--divider-color-dark); }
+    .result-area-hint { color: var(--result-label-color-dark); }
+    .accent-color { color: var(--accent-color-dark); }
+    .input-group label, .input-group > label:first-child, .seconds-toggle-container label { color: var(--secondary-text-dark); }
+    .input-group input[type="radio"] + label { color: var(--text-color-dark); }
+    .stepper-btn { color: var(--stepper-btn-color-dark); }
+    .stepper-btn:hover { background-color: rgba(255,255,255,0.1); }
+    input[type="range"] { background: var(--slider-track-dark); }
+    input[type="range"]::-webkit-slider-thumb { background: var(--accent-color-dark); border: 3px solid var(--card-bg-dark); }
+    input[type="range"]::-moz-range-thumb { background: var(--accent-color-dark); border: 3px solid var(--card-bg-dark); }
+    .input-group input[type="radio"], .seconds-toggle-container input[type="checkbox"] { accent-color: var(--accent-color-dark); }
+}

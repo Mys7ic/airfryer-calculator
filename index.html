@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airfryer Umrechner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Airfryer Umrechner</h1>
+
+        <div class="live-result-area">
+            <div class="result-item result-item-temp">
+                <span class="result-value" id="temp_airfryer_live">--</span><span class="result-unit accent-color">°C</span>
+            </div>
+            <div class="result-divider"></div>
+            <div class="result-item result-item-time">
+                <div class="result-value-time-container" id="time_airfryer_live">
+                    <span class="time-part time-minutes"></span>
+                    <span class="time-part time-seconds"></span>
+                </div>
+            </div>
+            <p class="result-area-hint">Ergebnis für Airfryer</p>
+        </div>
+
+        <div class="input-group">
+            <label>Geräteauswahl:</label>
+            <div class="radio-group-container">
+                <div> 
+                    <input type="radio" id="ou" name="device_type" value="ou" checked>
+                    <label for="ou">Ober-/Unterhitze</label>
+                </div>
+                <div> 
+                    <input type="radio" id="convection" name="device_type" value="convection">
+                    <label for="convection">Umluft / Heißluft</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="temp_original_slider">Temperatur: <span id="temp_original_value_display" class="accent-color">180</span><span class="accent-color">°C</span></label>
+            <div class="slider-control-group">
+                <button type="button" class="stepper-btn stepper-minus" data-target-slider="temp_original_slider" aria-label="Temperatur verringern">&lt;</button>
+                <input type="range" id="temp_original_slider" min="40" max="250" value="180" step="1"> <button type="button" class="stepper-btn stepper-plus" data-target-slider="temp_original_slider" aria-label="Temperatur erhöhen">&gt;</button>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="time_original_slider">Zeit: <span id="time_original_value_display" class="accent-color">20 Min.</span></label>
+            <div class="slider-control-group">
+                <button type="button" class="stepper-btn stepper-minus" data-target-slider="time_original_slider" aria-label="Zeit verringern">&lt;</button>
+                <input type="range" id="time_original_slider" min="1" max="240" value="20" step="1">
+                <button type="button" class="stepper-btn stepper-plus" data-target-slider="time_original_slider" aria-label="Zeit erhöhen">&gt;</button>
+            </div>
+            <div class="seconds-toggle-container">
+                <input type="checkbox" id="include_seconds_checkbox">
+                <label for="include_seconds_checkbox">Sekunden berücksichtigen</label>
+            </div>
+        </div>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
