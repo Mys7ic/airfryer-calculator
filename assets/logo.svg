@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048">
+  <defs>
+    <!-- Tiefes Schwarz für das Hauptgehäuse (Basis aus v2) -->
+    <linearGradient id="bodyBlack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a1a" />
+      <stop offset="100%" style="stop-color:#050505" />
+    </linearGradient>
+    <!-- Aufgehellter Ton für den Einschub/Schublade (v4 Modifikation) -->
+    <linearGradient id="drawerLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2a2a2a" />
+      <stop offset="100%" style="stop-color:#1c1c1c" />
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff9d00" />
+      <stop offset="50%" style="stop-color:#ff5e00" />
+      <stop offset="100%" style="stop-color:#9e2a00" />
+    </linearGradient>
+    <linearGradient id="silverHandle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#888" />
+      <stop offset="50%" style="stop-color:#eee" />
+      <stop offset="100%" style="stop-color:#aaa" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Hauptgehäuse (Tiefschwarz wie in v2) -->
+  <path d="M650,300 L1398,300 C1550,300 1600,450 1600,600 L1600,1650 C1600,1800 1450,1850 1024,1850 C598,1850 448,1800 448,1650 L448,600 C448,450 498,300 650,300 Z" fill="url(#bodyBlack)" />
+
+  <!-- 2. Obere Abdeckung -->
+  <path d="M650,300 L1398,300 C1450,300 1480,350 1480,400 C1480,450 600,450 568,400 C568,350 600,300 650,300 Z" fill="#2a2a2a" />
+
+  <!-- 3. Das Sichtfenster/Schublade (Jetzt heller als das Gehäuse für v4) -->
+  <rect x="550" y="1100" width="948" height="600" rx="60" fill="url(#drawerLight)" stroke="#333" stroke-width="3" />
+
+  <!-- 4-8. Die Flammen -->
+  <path d="M650,1650 Q750,1400 850,1650 Z" fill="url(#flameGrad)" />
+  <path d="M800,1650 Q950,1300 1100,1650 Z" fill="url(#flameGrad)" />
+  <path d="M1050,1650 Q1200,1350 1350,1650 Z" fill="url(#flameGrad)" />
+  <path d="M1250,1650 Q1350,1450 1450,1650 Z" fill="url(#flameGrad)" opacity="0.8" />
+  <path d="M924,1650 Q1024,1500 1124,1650 Z" fill="#ffeb3b" opacity="0.6" />
+
+  <!-- 9-11. Der Griff mit Silberstreifen -->
+  <rect x="940" y="1150" width="168" height="420" rx="30" fill="#1f1f1f" />
+  <rect x="990" y="1150" width="68" height="420" fill="url(#silverHandle)" />
+
+  <!-- 12-16. Die Digitalanzeige (Zahl verkleinert aus v3) -->
+  <circle cx="1024" cy="750" r="140" fill="#000" stroke="#ff9800" stroke-width="8" />
+  <path d="M1024,650 L1024,680 M1024,820 L1024,850 M924,750 L954,750 M1094,750 L1124,750" stroke="#ff9800" stroke-width="12" stroke-linecap="round" />
+  <text x="1024" y="775" font-family="monospace" font-size="65" fill="#ff9800" text-anchor="middle" font-weight="bold">180</text>
+
+  <!-- 17-20. Lichtreflexionen -->
+  <path d="M520,600 Q500,1024 520,1500" fill="none" stroke="white" stroke-width="4" opacity="0.1" />
+  <path d="M1528,600 Q1548,1024 1528,1500" fill="none" stroke="white" stroke-width="4" opacity="0.05" />
+
+</svg>
