@@ -1,5 +1,5 @@
 :root {
-    /* Light Mode Farben */
+    /* Light Mode colors */
     --bg-color-light: #f0f2f5;
     --text-color-light: #2c3e50;
     --card-bg-light: #ffffff;
@@ -19,7 +19,7 @@
     --stepper-btn-color-light: var(--accent-color-light);
     --stepper-btn-bg-light: transparent;
 
-    /* Dark Mode Farben */
+    /* Dark Mode colors */
     --bg-color-dark: #121212;
     --text-color-dark: #e0e0e0;
     --card-bg-dark: #1e1e1e;
@@ -61,15 +61,121 @@ body {
     box-sizing: border-box;
 }
 
-h1 {
-    text-align: center;
-    margin-top: 0;
+.header {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    width: 100%;
     margin-bottom: 25px;
-    font-size: 1.8em;
+}
+
+.header h1 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0;
+    /* Scale long localized titles down so they stay on one line and clear the trigger. */
+    font-size: clamp(0.85rem, 4.3vw, 1.65em);
+    color: var(--accent-color-light);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.menu-trigger {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    color: var(--text-color-light);
+    font-size: 1.4em;
+    line-height: 1;
+    padding-left: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.settings-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 180px;
+    padding: 4px 0;
+    background-color: var(--card-bg-light);
+    border: 1px solid var(--input-border-light);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+.settings-section-title {
+    padding: 6px 12px;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: var(--secondary-text-light);
+    letter-spacing: 0.5px;
+}
+
+.settings-item {
+    padding: 8px 12px;
+    font-size: 0.9em;
+    color: var(--text-color-light);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.settings-item:hover {
+    background-color: rgba(var(--accent-color-light-rgb), 0.08);
     color: var(--accent-color-light);
 }
 
-/* Ergebnisbereich mit CSS Grid */
+.settings-item.active {
+    font-weight: bold;
+    color: var(--accent-color-light);
+}
+
+.settings-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.switch-track {
+    position: relative;
+    width: 34px;
+    height: 18px;
+    border-radius: 9px;
+    background-color: var(--slider-track-light);
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.switch-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.settings-switch[aria-checked="true"] .switch-track {
+    background-color: var(--accent-color-light);
+}
+
+.settings-switch[aria-checked="true"] .switch-thumb {
+    transform: translateX(16px);
+}
+
+.settings-divider {
+    height: 1px;
+    margin: 4px 0;
+    background-color: var(--input-border-light);
+}
+
+/* Result area with CSS Grid */
 .live-result-area {
     background-color: rgba(var(--accent-color-light-rgb), 0.05);
     border: 1px solid rgba(var(--accent-color-light-rgb), 0.2);
@@ -131,7 +237,7 @@ h1 {
     align-items: center;
     justify-content: center;
     min-height: calc((2 * var(--time-part-font-size)) + var(--time-lines-gap));
-    /* Padding wurde wieder entfernt */
+    /* Padding removed again */
 }
 
 .time-part {
@@ -172,7 +278,7 @@ h1 {
     font-weight: normal;
 }
 
-/* Eingabegruppen */
+/* Input groups */
 .input-group {
     margin-bottom: 20px;
 }
@@ -183,7 +289,7 @@ h1 {
     color: var(--secondary-text-light);
 }
 
-/* Radio Buttons */
+/* Radio buttons */
 .radio-group-container div { 
     margin-bottom: 8px;
     display: flex;
@@ -204,7 +310,7 @@ h1 {
     line-height: 1.1em;
 }
 
-/* Slider mit Stepper Buttons */
+/* Slider with stepper buttons */
 .slider-control-group {
     display: flex;
     align-items: center;
@@ -218,17 +324,17 @@ h1 {
     padding: 6px 10px;
     border-radius: 20px; 
     cursor: pointer;
-    font-size: 1.2em; /* Schriftgröße für < > Zeichen angepasst */
+    font-size: 1.2em; /* Font size for < > characters adjusted */
     font-weight: bold;
     line-height: 1;
     min-width: 36px; 
     text-align: center;
     transition: background-color 0.2s, color 0.2s;
-    opacity: 0.7; /* Leicht transparent, um weniger dominant zu sein */
+    opacity: 0.7; /* Slightly transparent, less dominant */
 }
 .stepper-btn:hover {
     opacity: 1;
-    background-color: rgba(0,0,0,0.05); /* Leichter Hover-Effekt */
+    background-color: rgba(0,0,0,0.05); /* Light hover effect */
 }
 .stepper-btn.stepper-minus {
     margin-right: 8px; 
@@ -274,9 +380,9 @@ input[type="range"]::-moz-range-thumb {
     box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 }
 
-/* Sekunden Checkbox */
+/* Seconds checkbox */
 .seconds-toggle-container {
-    margin-top: 15px; /* Mehr Abstand zum Slider-Block */
+    margin-top: 15px; /* More space from slider block */
     display: flex;
     align-items: center;
     justify-content: center; 
@@ -293,22 +399,33 @@ input[type="range"]::-moz-range-thumb {
     margin-bottom: 0;
 }
 
-/* Dark Mode spezifische Stile */
-@media (prefers-color-scheme: dark) {
-    body { background-color: var(--bg-color-dark); color: var(--text-color-dark); }
-    .calculator-container { background-color: var(--card-bg-dark); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
-    h1 { color: var(--accent-color-dark); }
-    .live-result-area { background-color: rgba(var(--accent-color-dark-rgb), 0.1); border-color: rgba(var(--accent-color-dark-rgb), 0.3); }
-    .result-value, .time-part { color: var(--text-color-dark); }
-    .result-divider { background-color: var(--divider-color-dark); }
-    .result-area-hint { color: var(--result-label-color-dark); }
-    .accent-color { color: var(--accent-color-dark); }
-    .input-group label, .input-group > label:first-child, .seconds-toggle-container label { color: var(--secondary-text-dark); }
-    .input-group input[type="radio"] + label { color: var(--text-color-dark); }
-    .stepper-btn { color: var(--stepper-btn-color-dark); }
-    .stepper-btn:hover { background-color: rgba(255,255,255,0.1); }
-    input[type="range"] { background: var(--slider-track-dark); }
-    input[type="range"]::-webkit-slider-thumb { background: var(--accent-color-dark); border: 3px solid var(--card-bg-dark); }
-    input[type="range"]::-moz-range-thumb { background: var(--accent-color-dark); border: 3px solid var(--card-bg-dark); }
-    .input-group input[type="radio"], .seconds-toggle-container input[type="checkbox"] { accent-color: var(--accent-color-dark); }
-}
+/* Dark Mode specific styles */
+html[data-theme="dark"] body { background-color: var(--bg-color-dark); color: var(--text-color-dark); }
+html[data-theme="dark"] .calculator-container { background-color: var(--card-bg-dark); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
+html[data-theme="dark"] .header h1 { color: var(--accent-color-dark); }
+html[data-theme="dark"] .menu-trigger { color: var(--text-color-dark); }
+html[data-theme="dark"] .settings-menu { background-color: var(--card-bg-dark); border-color: var(--input-border-dark); }
+html[data-theme="dark"] .settings-section-title { color: var(--secondary-text-dark); }
+html[data-theme="dark"] .settings-item { color: var(--text-color-dark); }
+html[data-theme="dark"] .settings-item:hover { background-color: rgba(var(--accent-color-dark-rgb), 0.12); color: var(--accent-color-dark); }
+html[data-theme="dark"] .settings-item.active { color: var(--accent-color-dark); }
+html[data-theme="dark"] .settings-divider { background-color: var(--input-border-dark); }
+html[data-theme="dark"] .live-result-area { background-color: rgba(var(--accent-color-dark-rgb), 0.1); border-color: rgba(var(--accent-color-dark-rgb), 0.3); }
+html[data-theme="dark"] .result-value,
+html[data-theme="dark"] .time-part { color: var(--text-color-dark); }
+html[data-theme="dark"] .result-divider { background-color: var(--divider-color-dark); }
+html[data-theme="dark"] .result-area-hint { color: var(--result-label-color-dark); }
+html[data-theme="dark"] .accent-color { color: var(--accent-color-dark); }
+html[data-theme="dark"] .input-group label,
+html[data-theme="dark"] .input-group > label:first-child,
+html[data-theme="dark"] .seconds-toggle-container label { color: var(--secondary-text-dark); }
+html[data-theme="dark"] .input-group input[type="radio"] + label { color: var(--text-color-dark); }
+html[data-theme="dark"] .stepper-btn { color: var(--stepper-btn-color-dark); }
+html[data-theme="dark"] .stepper-btn:hover { background-color: rgba(255,255,255,0.1); }
+html[data-theme="dark"] input[type="range"] { background: var(--slider-track-dark); }
+html[data-theme="dark"] input[type="range"]::-webkit-slider-thumb { background: var(--accent-color-dark); border: 3px solid var(--card-bg-dark); }
+html[data-theme="dark"] input[type="range"]::-moz-range-thumb { background: var(--accent-color-dark); border: 3px solid var(--card-bg-dark); }
+html[data-theme="dark"] .input-group input[type="radio"],
+html[data-theme="dark"] .seconds-toggle-container input[type="checkbox"] { accent-color: var(--accent-color-dark); }
+html[data-theme="dark"] .switch-track { background-color: var(--slider-track-dark); }
+html[data-theme="dark"] .settings-switch[aria-checked="true"] .switch-track { background-color: var(--accent-color-dark); }
