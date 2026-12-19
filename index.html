@@ -1,18 +1,53 @@
 <!DOCTYPE html>
-<html lang="de">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Airfryer Umrechner</title>
+    <title data-i18n="title"></title>
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="assets/icons/site.webmanifest">
+    <script>
+        // Apply the theme before the stylesheet loads to avoid a flash of the wrong theme.
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const theme = params.get('theme');
+            const isDark = theme === 'dark' || (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        })();
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="calculator-container">
-        <h1>Airfryer Umrechner</h1>
+        <div class="header">
+            <h1 data-i18n="h1"></h1>
+            <span class="menu-trigger" aria-label="Settings" data-i18n-attr="aria-label" data-i18n="settings.label">⋮</span>
+            <div class="settings-menu" id="settings-menu" hidden>
+                <div class="settings-section" data-section="lang">
+                    <div class="settings-section-title"></div>
+                </div>
+                <div class="settings-divider"></div>
+                <div class="settings-section" data-section="units">
+                    <div class="settings-section-title"></div>
+                    <div class="settings-item" data-action="units-metric" data-i18n="settings.unitsMetric"></div>
+                    <div class="settings-item" data-action="units-imperial" data-i18n="settings.unitsImperial"></div>
+                </div>
+                <div class="settings-divider"></div>
+                <div class="settings-section" data-section="theme">
+                    <div class="settings-section-title"></div>
+                    <div class="settings-item settings-switch" id="theme-toggle" role="switch" aria-checked="false" tabindex="0">
+                        <span data-i18n="settings.themeDark"></span>
+                        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div class="live-result-area">
             <div class="result-item result-item-temp">
-                <span class="result-value" id="temp_airfryer_live">--</span><span class="result-unit accent-color">°C</span>
+                <span class="result-value" id="temp_airfryer_live">--</span><span class="result-unit accent-color" id="temp_result_unit">°C</span>
             </div>
             <div class="result-divider"></div>
             <div class="result-item result-item-time">
@@ -21,41 +56,40 @@
                     <span class="time-part time-seconds"></span>
                 </div>
             </div>
-            <p class="result-area-hint">Ergebnis für Airfryer</p>
+            <p class="result-area-hint" data-i18n="resultHint"></p>
         </div>
 
         <div class="input-group">
-            <label>Geräteauswahl:</label>
+            <label data-i18n="device.label"></label>
             <div class="radio-group-container">
                 <div> 
                     <input type="radio" id="ou" name="device_type" value="ou" checked>
-                    <label for="ou">Ober-/Unterhitze</label>
+                    <label for="ou" data-i18n="device.ou"></label>
                 </div>
                 <div> 
                     <input type="radio" id="convection" name="device_type" value="convection">
-                    <label for="convection">Umluft / Heißluft</label>
+                    <label for="convection" data-i18n="device.convection"></label>
                 </div>
             </div>
         </div>
 
         <div class="input-group">
-            <label for="temp_original_slider">Temperatur: <span id="temp_original_value_display" class="accent-color">180</span><span class="accent-color">°C</span></label>
+            <label for="temp_original_slider"><span data-i18n="temp.label"></span> <span id="temp_original_value_display" class="accent-color">180</span><span class="accent-color" id="temp_input_unit" data-i18n="temp.unit"></span></label>
             <div class="slider-control-group">
-                <button type="button" class="stepper-btn stepper-minus" data-target-slider="temp_original_slider" aria-label="Temperatur verringern">&lt;</button>
-                <input type="range" id="temp_original_slider" min="40" max="250" value="180" step="1"> <button type="button" class="stepper-btn stepper-plus" data-target-slider="temp_original_slider" aria-label="Temperatur erhöhen">&gt;</button>
+                <button type="button" class="stepper-btn stepper-minus" data-target-slider="temp_original_slider" data-i18n-attr="aria-label" data-i18n="aria.tempMinus" aria-label="">&lt;</button>
+                <input type="range" id="temp_original_slider" min="40" max="250" value="180" step="1"> <button type="button" class="stepper-btn stepper-plus" data-target-slider="temp_original_slider" data-i18n-attr="aria-label" data-i18n="aria.tempPlus" aria-label="">&gt;</button>
             </div>
         </div>
 
         <div class="input-group">
-            <label for="time_original_slider">Zeit: <span id="time_original_value_display" class="accent-color">20 Min.</span></label>
+            <label for="time_original_slider"><span data-i18n="time.label"></span> <span id="time_original_value_display" class="accent-color">20</span></label>
             <div class="slider-control-group">
-                <button type="button" class="stepper-btn stepper-minus" data-target-slider="time_original_slider" aria-label="Zeit verringern">&lt;</button>
-                <input type="range" id="time_original_slider" min="1" max="240" value="20" step="1">
-                <button type="button" class="stepper-btn stepper-plus" data-target-slider="time_original_slider" aria-label="Zeit erhöhen">&gt;</button>
+                <button type="button" class="stepper-btn stepper-minus" data-target-slider="time_original_slider" data-i18n-attr="aria-label" data-i18n="aria.timeMinus" aria-label="">&lt;</button>
+                <input type="range" id="time_original_slider" min="1" max="240" value="20" step="1"> <button type="button" class="stepper-btn stepper-plus" data-target-slider="time_original_slider" data-i18n-attr="aria-label" data-i18n="aria.timePlus" aria-label="">&gt;</button>
             </div>
             <div class="seconds-toggle-container">
                 <input type="checkbox" id="include_seconds_checkbox">
-                <label for="include_seconds_checkbox">Sekunden berücksichtigen</label>
+                <label for="include_seconds_checkbox" data-i18n="seconds.label"></label>
             </div>
         </div>
         
