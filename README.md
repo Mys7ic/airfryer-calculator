@@ -1,6 +1,6 @@
 # Airfryer Calculator
 
-A small, mobile-optimized web app that turns the oven temperature and time from a recipe into air fryer settings. Open it in your browser and it tells you what to set. It uses your language automatically (if supported), and you can switch between metric and imperial - Clean interface, no install, no account, no ads, no tracking.
+A small, mobile-optimized web app that turns the oven temperature and time from a recipe into air fryer settings. Open it in your browser and it tells you what to set. It uses your language automatically (if supported), and you can switch between metric and imperial - Clean interface, no install needed, no account, no ads, no tracking.
 
 **Live:** https://mys7ic.github.io/airfryer-calculator/
 
@@ -14,7 +14,7 @@ I built this for myself. I wanted a simple NFC Tag on my air fryer that opens a 
 
 The project is also where I try things with vibe coding. I add features when something is missing or when an idea sounds fun, not on a schedule. At some point it felt too useful to keep to myself, so it is online. Use it, copy it, fork it, change it. If you find a bug, want to add a language or have an idea, open a pull request. I review changes before merging and I do not merge anything I have not looked at. Since this is a hobby, a reply can take a while.
 
-AI tools are part of the process. The logo started as an image from Google Gemini. I used it as inspiration to redraw it as vector art with other models and MCP tools. Code and translations were built with AI assistants, then reviewed and tested by me. I am not a language expert, so new languages and corrections are welcome as pull requests.
+AI tools are part of the process. The logo started as an image from Google Gemini. I used it as inspiration and redesigned it from scratch as vector art with other models and MCP tools. Code and translations were built with AI assistants, then reviewed and tested by me. I am not a language expert, so new languages and corrections are welcome as pull requests.
 
 Because the whole app is a single static page, it can live on a sticker. A QR code on the side of the air fryer or an NFC tag turns the appliance into a shortcut. Tap, and the calculator is there with the right units and language. Theme, language and units can also be set with a few GET parameters, see [Languages, units and theme](#languages-units-and-theme).
 
@@ -26,6 +26,7 @@ Enter the oven temperature and time, choose top/bottom heat or convection, and r
 - Convection: temperature stays the same.
 - Time: 80 % of the oven time, rounded down to the whole second.
 - Temperatures are not rounded.
+- After the first load, it works offline.
 - Optional seconds mode for nerds.
 
 Metric slider: 40-250 °C, default 180 °C.
@@ -49,7 +50,13 @@ https://mys7ic.github.io/airfryer-calculator/?lang=de&units=imperial&theme=dark
 
 Invalid values are ignored. The URL wins over the system language. The language and units menu entries write the parameter and reload, the theme switch updates the URL without a reload.
 
-## Put it on the air fryer
+## Keep it close
+
+### Web app
+
+Even though a traditional installation isn't required, the website has been set up as a web app that can be installed in popular browsers. 
+
+After the initial load, the page works offline due to the cache. However, menu changes only apply to the current session because the project does not store cookies or local storage.
 
 ### QR code
 

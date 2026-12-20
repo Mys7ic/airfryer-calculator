@@ -179,6 +179,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     await buildSettingsMenu();
 
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+        navigator.serviceWorker.register('service-worker.js');
+    }
+
     if (menuTrigger && settingsMenu) {
         menuTrigger.addEventListener('click', () => {
             setSettingsMenuOpen(menuTrigger.getAttribute('aria-expanded') !== 'true');
